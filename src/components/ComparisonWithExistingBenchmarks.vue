@@ -1,5 +1,14 @@
+<script setup lang="ts">
+import { ArrowUpRight } from 'lucide-vue-next'
+</script>
+
 <template>
-  <h3>Benchmark comparison</h3>
+  <div class="spread">
+    <h3 id="benchmark-comparison">Benchmark comparison</h3>
+    <a href="https://arxiv.org/html/2512.23994v5#S1.T1" target="_blank" rel="noopener">
+      Table 1 <ArrowUpRight :size="16" />
+    </a>
+  </div>
   <div class="table-wrap" role="region" aria-label="Benchmark comparison" tabindex="0">
     <table class="comparison-table">
       <thead>
@@ -22,94 +31,94 @@
       </thead>
       <tbody>
         <tr>
-          <td>TAVGBench</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
+          <td>TAVGBench<small>(Mao et al., 2024)</small></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr>
-          <td>SAVGBench</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td class="yes">✓</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
+          <td>SAVGBench<small>(Shimada et al., 2024)</small></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>✔️</td>
+          <td></td>
+          <td></td>
+          <td></td>
           <td>-</td>
-          <td>AV&amp;Spatial-Align</td>
+          <td>AV &amp; Spatial-Align</td>
         </tr>
         <tr>
-          <td>Verse-Bench</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td class="yes">✓</td>
+          <td>Verse-Bench<small>(Wang et al., 2025a)</small></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>✔️</td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr>
-          <td>JavisBench</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td class="yes">✓ (partial)</td>
+          <td>JavisBench<small>(Liu et al., 2026a)</small></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>✔️<small>(partial)</small></td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr>
-          <td>VABench</td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td>—</td>
-          <td>—</td>
-          <td class="yes">✓</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
+          <td>VABench<small>(Hua et al., 2025)</small></td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td></td>
+          <td></td>
+          <td>✔️</td>
+          <td></td>
+          <td></td>
+          <td></td>
           <td>0</td>
-          <td>AV&amp;Stereo Align</td>
+          <td>AV &amp; Stereo Align</td>
         </tr>
         <tr>
-          <td>T2AV-Compass</td>
-          <td class="yes">✓</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td class="yes">✓</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
+          <td>T2AV-Compass<small>(Cao et al., 2025)</small></td>
+          <td>✔️</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>✔️</td>
+          <td></td>
+          <td></td>
+          <td></td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr class="phyavbench-row">
           <td><strong>PhyAVBench (Ours)</strong></td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td class="yes">✓</td>
-          <td>2–40</td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td>✔️</td>
+          <td>2∼40</td>
           <td>AV-Align &amp; Physics Sensitivity</td>
         </tr>
       </tbody>
@@ -118,6 +127,20 @@
 </template>
 
 <style scoped>
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 430;
+}
 .table-wrap {
   margin-top: 22px;
   border: 1px solid var(--line);
@@ -151,13 +174,6 @@ td:first-child {
 td,
 thead tr + tr th {
   border-top: 1px solid var(--line);
-}
-td:not(:first-child):nth-child(-n + 9) {
-  color: #a09e98;
-}
-td.yes {
-  color: #146644 !important;
-  font-weight: 650;
 }
 .phyavbench-row td {
   background: #ffede3;

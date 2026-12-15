@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { ArrowUp, ArrowUpRight, Github, Menu, X } from 'lucide-vue-next'
 import ProjectHeader from './components/ProjectHeader.vue'
+import ProjectAbstract from './components/ProjectAbstract.vue'
 import SampleExplorer from './components/SampleExplorer.vue'
 import Research from './components/Research.vue'
 
@@ -72,6 +73,7 @@ onUnmounted(() => window.removeEventListener('scroll', updateSection))
   </header>
   <main @click="menuOpen = false">
     <ProjectHeader />
+    <ProjectAbstract />
     <SampleExplorer />
     <Research />
   </main>

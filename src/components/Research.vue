@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { ArrowUpRight, Check, Copy, Expand, X } from 'lucide-vue-next'
 import ComparisonWithExistingBenchmarks from './ComparisonWithExistingBenchmarks.vue'
+import BenchmarkResults from './BenchmarkResults.vue'
 
 const citation = `@inproceedings{xie2026phyavbench,
   author = {Xie, Tianxin and Lei, Wentao and Jiang, Kai and Huang, Guanjie and Zhang, Pengfei and Zhang, Chunhui and Ma, Fengji and He, Haoyu and Zhang, Han and He, Jiangshan and Wang, Jinting and Fang, Linghan and Gao, Lufei and Ablet, Orkesh and Zhang, Peihua and Hu, Ruolin and Li, Shengyu and Lin, Weilin and Feng, Xiaoyang and Yang, Xinyue and Rong, Yan and Wang, Yanyun and Shao, Zihang and Zhao, Zelin and Li, Chenxing and Yang, Shan and Wang, Wenfu and Yu, Meng and Yu, Dong and Liu, Li},
@@ -51,7 +52,7 @@ const figures = [
   },
   {
     image: 'radar',
-    title: 'Model performance',
+    title: 'CPRS by physical dimension',
     width: 2972,
     height: 1132,
     caption:
@@ -74,59 +75,25 @@ function enlarge(item: (typeof figures)[number]) {
       Does a video model make a trickle sound different from a steady stream? We test whether changing
       one physical condition in a prompt produces the expected change in sound.
     </p>
-    <details>
-      <summary>Read the abstract</summary>
-      <p>
-        Text-to-audio-video (T2AV) generation is central to applications such as filmmaking and world
-        modeling. However, current models often fail to produce physically plausible sounds. Previous
-        benchmarks in this area primarily focus on audio-video temporal synchronization, while largely
-        overlooking explicit evaluation of audio-physics grounding, thereby limiting the study of
-        physically plausible audio-visual generation. To address this issue, we present
-        <strong>PhyAVBench</strong>, the first benchmark designed to systematically evaluate the
-        audio-physics grounding capabilities of T2AV, image-to-audio-video (I2AV), and video-to-audio
-        (V2A) models. PhyAVBench offers <strong>PhyAV-Sound-11K</strong>, a new dataset of 25.5 hours of
-        11,605 audible videos collected from 184 participants to ensure diversity and avoid data leakage.
-        It contains 337 paired-prompt groups with controlled physical variations that drive sound
-        differences, each grounded with an average of 17 videos and spanning 6 audio-physics dimensions
-        and 41 fine-grained test points, from basic phenomena (e.g., collision) to complex effects (e.g.,
-        Helmholtz resonance). Each video includes step-by-step audio-physics reasoning, and each prompt
-        pair is annotated with the physical factors underlying their acoustic differences. Importantly,
-        unlike prior benchmarks that cannot measure sensitivity to underlying acoustic conditions,
-        PhyAVBench leverages paired text prompts to evaluate this capability. We term this evaluation
-        paradigm the Audio-Physics Sensitivity Test (APST) and introduce a novel metric, the
-        <strong>Contrastive Physical Response Score (CPRS)</strong>, which quantifies the acoustic
-        consistency between generated videos and their real-world counterparts. We conduct a
-        comprehensive evaluation of 17 state-of-the-art (SOTA) models across T2AV, I2AV, and V2A tasks,
-        along with human studies involving 74 participants, which shows a strong positive correlation
-        with the CPRS metric. Our results reveal that even leading commercial models struggle with
-        fundamental audio-physical phenomena, exposing a critical gap beyond audio-visual synchronization
-        and pointing to future research directions. We hope PhyAVBench will serve as a foundation for
-        advancing physically grounded audio-visual generation. Prompts, ground-truth, and generated video
-        samples are available at
-        <a href="https://imxtx.github.io/PhyAVBench/">https://imxtx.github.io/PhyAVBench/</a>.
-      </p>
-    </details>
     <div class="research-grid">
-      <figure
-        v-for="item in figures"
-        :id="item.image === 'radar' ? 'results' : undefined"
-        :key="item.image"
-      >
-        <h2 v-if="item.image === 'radar'">Results</h2>
-        <h3 v-else>{{ item.title }}</h3>
-        <figcaption>{{ item.caption }}</figcaption>
-        <button class="illustration" :aria-label="'Enlarge ' + item.title" @click="enlarge(item)">
-          <img
-            :src="base + 'images/' + item.image + '.png'"
-            :width="item.width"
-            :height="item.height"
-            :alt="item.title"
-            loading="lazy"
-            decoding="async"
-          />
-          <Expand />
-        </button>
-      </figure>
+      <template v-for="item in figures" :key="item.image">
+        <BenchmarkResults v-if="item.image === 'radar'" />
+        <figure :class="{ radar: item.image === 'radar' }">
+          <h3>{{ item.title }}</h3>
+          <figcaption>{{ item.caption }}</figcaption>
+          <button class="illustration" :aria-label="'Enlarge ' + item.title" @click="enlarge(item)">
+            <img
+              :src="base + 'images/' + item.image + '.png'"
+              :width="item.width"
+              :height="item.height"
+              :alt="item.title"
+              loading="lazy"
+              decoding="async"
+            />
+            <Expand />
+          </button>
+        </figure>
+      </template>
     </div>
     <ComparisonWithExistingBenchmarks />
     <dialog ref="viewer" class="viewer" aria-label="Research figure" @click.self="viewer?.close()">
@@ -161,22 +128,6 @@ function enlarge(item: (typeof figures)[number]) {
   line-height: 1.5;
   letter-spacing: -0.035em;
 }
-details {
-  padding: 18px 0;
-  border-block: 1px solid var(--line);
-}
-summary {
-  cursor: pointer;
-  font-weight: 540;
-}
-details p {
-  margin: 18px 0;
-  line-height: 1.8;
-  color: #43433f;
-}
-details a {
-  color: #a53210;
-}
 .research-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -194,11 +145,8 @@ figcaption {
   line-height: 1.65;
   color: var(--muted);
 }
-#results {
+.radar {
   grid-column: 1/-1;
-  border-top: 1px solid var(--line);
-  padding-top: 60px;
-  margin-top: 26px;
 }
 .illustration {
   margin-top: auto;
@@ -217,7 +165,7 @@ figcaption {
   aspect-ratio: 1.85;
   object-fit: contain;
 }
-#results img {
+.radar img {
   aspect-ratio: auto;
 }
 .illustration svg {

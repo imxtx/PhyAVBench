@@ -62,7 +62,7 @@
   grid-template-columns: 0.92fr 1.08fr;
   align-items: center;
   gap: 5.5%;
-  padding: clamp(56px, 5.7vw, 88px) 0;
+  padding: clamp(42px, 4.2vw, 66px) 0;
 }
 .hero-info {
   min-width: 0;
@@ -100,54 +100,52 @@ h1 span {
   color: #40403d;
   text-wrap: pretty;
 }
-.byline {
-  display: flex;
-  gap: 5px 14px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin: 24px 0 4px;
-  font-size: 15px;
-  font-weight: 520;
-}
-.byline button {
-  gap: 4px;
-  color: #bc3a0f;
-  font-size: 13px;
-}
-.byline button:hover {
-  text-decoration: underline;
-}
-.institutes {
-  font-size: 14px;
-  color: var(--muted);
-}
-.institutes span {
-  margin-inline: 5px;
-}
 .actions {
   display: flex;
   gap: 10px;
   margin-top: 31px;
 }
-.author-panel {
-  padding: clamp(24px, 4vw, 48px);
+.author-block {
+  text-align: center;
+  padding-bottom: clamp(32px, 3.6vw, 54px);
 }
 .author-list {
-  font-size: 17px;
-  line-height: 2;
-  margin: 22px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 0.45em;
+  padding: 0;
+  margin: 0 auto 18px;
+  list-style: none;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 480;
+}
+.author-list li {
+  white-space: nowrap;
+}
+.author-list li:not(:last-child)::after {
+  content: ',';
 }
 .author-block sup {
   color: #bb380e;
   font-size: 0.7em;
+  line-height: 0;
 }
+.affiliations,
 .author-notes {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 15px;
-  margin-top: 10px;
+  justify-content: center;
+  gap: 3px 20px;
+}
+.affiliations {
+  font-weight: 550;
+  font-size: 15px;
+}
+.author-notes {
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 .stats {
   display: grid;
@@ -298,13 +296,13 @@ footer strong {
     padding-block: 36px;
     gap: 26px;
   }
-  .byline {
-    font-size: 13px;
-    gap: 4px 10px;
-    margin-top: 18px;
+  .author-list {
+    font-size: 14px;
+    gap: 5px 0.45em;
   }
-  .institutes {
-    font-size: 13px;
+  .author-notes {
+    font-size: 12px;
+    column-gap: 12px;
   }
   .actions {
     gap: 8px;
