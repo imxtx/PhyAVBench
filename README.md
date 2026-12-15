@@ -10,14 +10,11 @@
   <a href="https://huggingface.co/datasets/imxtx/PhyAV-Sound-11K"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20PhyAV--Sound--11K-Dataset-yellow"/></a>
 </p>
 
-
 PhyAVBench is the first benchmark for audio-physics grounding in T2AV/I2AV/V2A models, built on <strong>PhyAV-Sound-11K</strong> (11,605 videos, 25.5 hours, 184 participants). It includes 337 paired-prompt groups (avg. 17 videos/group), covering 6 dimensions and 41 test points, and evaluates 17 state-of-the-art models using the Audio-Physics Sensitivity Test (APST) and Contrastive Physical Response Score (CPRS).
 
-**Video overview** (3:17 · English) · [Watch on the project page](https://imxtx.github.io/PhyAVBench/#video)
+**Video overview** (3:17 · English)
 
-Turn on sound for the listening test.
-
-https://github.com/user-attachments/assets/dc0e82ce-07f7-490f-87e6-6fb8f6fb2947
+<https://github.com/user-attachments/assets/dc0e82ce-07f7-490f-87e6-6fb8f6fb2947>
 
 <p align="center">
   <img src="assets/imgs/radar.png" alt="radar"/>
@@ -27,7 +24,7 @@ https://github.com/user-attachments/assets/dc0e82ce-07f7-490f-87e6-6fb8f6fb2947
 
 ## News
 
-* **[2016-11-19]** We have open-sourced the real-world audio corresponding to all videos, which can be downloaded from HuggingFace. 
+* **[2016-11-19]** We have open-sourced the real-world audio corresponding to all videos, which can be downloaded from HuggingFace.
 * **[2026-11-13]** PhyAVBench has received the Outstanding Paper Award!🏆 Congratulations to all the authors!
 * **[2026-10-15]** PhyAVBench will be presented in [oral and poster sessions](https://2026.acmmm.org/site/technical-programme.html) at MM 2026. See you in Rio de Janeiro.
 * **[2026-07-19]** We have released **[PhyAV-Sound-11K](https://huggingface.co/datasets/imxtx/PhyAV-Sound-11K)** on HuggingFace.
@@ -42,7 +39,6 @@ git clone --recursive https://github.com/imxtx/PhyAVBench.git
 ```
 
 Second, create a virtual environment (e.g., conda) and install dependencies:
-
 
 ```bash
 # Create and activate environment
@@ -83,20 +79,19 @@ yum install ffmpeg sox
 
 Data preparation requires minimal effort: simply place all 337 groups of generated audible MP4 files in a folder and update the file path in the two provided scripts; the evaluation pipeline handles the rest. The results will be written into the `output` folder.
 
-
 ### Evaluation Scripts
 
 Batch run script:
 
-- `bash scripts/test_multiple_models.sh`
+* `bash scripts/test_multiple_models.sh`
 
 Pass `1` if you want to clean all audio and .npy files:
 
-- `bash scripts/test_multiple_models.sh 1`
+* `bash scripts/test_multiple_models.sh 1`
 
 Single model run script:
 
-- `bash scripts/test_single_model.sh`
+* `bash scripts/test_single_model.sh`
 
 ### CLI
 
@@ -110,10 +105,10 @@ phyavbench --help
 
 Current commands:
 
-- extract
-- score
-- batch-score
-- clean
+* extract
+* score
+* batch-score
+* clean
 
 #### extract
 
@@ -126,18 +121,18 @@ phyavbench extract --audio-dir PATH [OPTIONS]
 
 Key options:
 
-- --video-dir: directory containing mp4 files
-- --audio-dir: directory containing wav/flac/mp3/m4a/ogg
-- --audio-output-dir: default is sibling directory named audio
-- --embedding-output-dir: default is sibling directory named audio_embedding
-- --model: clap | imagebind | all
-- --batch-size / -b: default 60
+* --video-dir: directory containing mp4 files
+* --audio-dir: directory containing wav/flac/mp3/m4a/ogg
+* --audio-output-dir: default is sibling directory named audio
+* --embedding-output-dir: default is sibling directory named audio_embedding
+* --model: clap | imagebind | all
+* --batch-size / -b: default 60
 
 Behavior (incremental):
 
-- With `--video-dir`, audio extraction is done per file stem; existing wav files are skipped.
-- Embeddings are also done per file stem; existing `.npy` files are skipped.
-- If all target embeddings for a selected model (e.g., CLAP, ImageBind) already exist, that model is not loaded.
+* With `--video-dir`, audio extraction is done per file stem; existing wav files are skipped.
+* Embeddings are also done per file stem; existing `.npy` files are skipped.
+* If all target embeddings for a selected model (e.g., CLAP, ImageBind) already exist, that model is not loaded.
 
 Output structure:
 
@@ -159,24 +154,24 @@ phyavbench score EMBEDDING_ROOT GROUND_TRUTH_ROOT [OPTIONS]
 
 Notes:
 
-- `EMBEDDING_ROOT` should contain clap and/or imagebind directories.
-- Generated direction is computed from pair files: `<prompt>_a.npy` and `<prompt>_b.npy`.
-- Ground truth is sectioned by model:
-  - clap uses `GROUND_TRUTH_ROOT/clap`
-  - imagebind uses `GROUND_TRUTH_ROOT/imagebind`
-- Section selection is controlled by `--model` (`clap` | `imagebind` | `all`).
-- Raw per-sample CSV is exported to `--output-dir`:
-  - `clap_cprs_raw.csv` (when CLAP is scored)
-  - `imagebind_cprs_raw.csv` (when ImageBind is scored)
-- In raw CSV, the `model` column is inferred from `EMBEDDING_ROOT`:
-  - if `EMBEDDING_ROOT` is `.../<model_name>/audio_embedding`, `model=<model_name>`
-  - otherwise `model=<basename(EMBEDDING_ROOT)>`
+* `EMBEDDING_ROOT` should contain clap and/or imagebind directories.
+* Generated direction is computed from pair files: `<prompt>_a.npy` and `<prompt>_b.npy`.
+* Ground truth is sectioned by model:
+  * clap uses `GROUND_TRUTH_ROOT/clap`
+  * imagebind uses `GROUND_TRUTH_ROOT/imagebind`
+* Section selection is controlled by `--model` (`clap` | `imagebind` | `all`).
+* Raw per-sample CSV is exported to `--output-dir`:
+  * `clap_cprs_raw.csv` (when CLAP is scored)
+  * `imagebind_cprs_raw.csv` (when ImageBind is scored)
+* In raw CSV, the `model` column is inferred from `EMBEDDING_ROOT`:
+  * if `EMBEDDING_ROOT` is `.../<model_name>/audio_embedding`, `model=<model_name>`
+  * otherwise `model=<basename(EMBEDDING_ROOT)>`
 
 Options:
 
-- --output-dir: default `output`
-- --report-name: default `cprs_result.md`
-- --model: `clap` | `imagebind` | `all` (default: `all`)
+* --output-dir: default `output`
+* --report-name: default `cprs_result.md`
+* --model: `clap` | `imagebind` | `all` (default: `all`)
 
 #### batch-score
 
@@ -194,14 +189,14 @@ phyavbench batch-score \
 
 Behavior:
 
-- Audio extraction is incremental per file stem: existing wav files are skipped.
-- Embedding extraction is incremental per file stem: existing `.npy` files are skipped.
-- If all CLAP/ImageBind embeddings already exist for selected sections, the corresponding model is not loaded.
-- Ground-truth embeddings are loaded once per section (CLAP/IMAGEBIND) and reused across all model directories.
-- Final markdown report is split into two tables: CLAP and IMAGEBIND rankings.
-- Raw per-sample CSV is exported:
-  - `clap_cprs_raw.csv`
-  - `imagebind_cprs_raw.csv`
+* Audio extraction is incremental per file stem: existing wav files are skipped.
+* Embedding extraction is incremental per file stem: existing `.npy` files are skipped.
+* If all CLAP/ImageBind embeddings already exist for selected sections, the corresponding model is not loaded.
+* Ground-truth embeddings are loaded once per section (CLAP/IMAGEBIND) and reused across all model directories.
+* Final markdown report is split into two tables: CLAP and IMAGEBIND rankings.
+* Raw per-sample CSV is exported:
+  * `clap_cprs_raw.csv`
+  * `imagebind_cprs_raw.csv`
 
 Raw CSV columns:
 
@@ -219,16 +214,16 @@ phyavbench clean --base-data-dir PATH --gen-dirs model1 model2 ...
 
 What is removed per model:
 
-- audio/
-- audio_embedding/
-- cprs.md
+* audio/
+* audio_embedding/
+* cprs.md
 
 Script note:
 
-- `bash scripts/test_multiple_models.sh` and `bash scripts/test_single_model.sh` default to incremental mode (no clean).
-- Pass `1` to clean first, then run full regeneration:
-  - `bash scripts/test_multiple_models.sh 1`
-  - `bash scripts/test_single_model.sh 1`
+* `bash scripts/test_multiple_models.sh` and `bash scripts/test_single_model.sh` default to incremental mode (no clean).
+* Pass `1` to clean first, then run full regeneration:
+  * `bash scripts/test_multiple_models.sh 1`
+  * `bash scripts/test_single_model.sh 1`
 
 ## Troubleshooting
 
@@ -246,9 +241,8 @@ phyavbench extract --audio-dir PATH --batch-size 16
 
 Matched pairs unexpectedly low:
 
-- Ensure generated files are named `<prompt>_a.npy` and `<prompt>_b.npy`.
-- Ensure ground-truth files are named `<prompt>.npy` with the same prompt id.
-
+* Ensure generated files are named `<prompt>_a.npy` and `<prompt>_b.npy`.
+* Ensure ground-truth files are named `<prompt>.npy` with the same prompt id.
 
 ## Citation
 
