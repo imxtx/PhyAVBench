@@ -1,91 +1,208 @@
-/* color palette from <https://github.com/vuejs/theme> */
-:root {
-  --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8f8f8;
-  --vt-c-white-mute: #f2f2f2;
-
-  --vt-c-black: #181818;
-  --vt-c-black-soft: #222222;
-  --vt-c-black-mute: #282828;
-
-  --vt-c-indigo: #2c3e50;
-
-  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
-  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
-  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
-  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
-
-  --vt-c-text-light-1: var(--vt-c-indigo);
-  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
-  --vt-c-text-dark-1: var(--vt-c-white);
-  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-/* semantic color variables for this project */
 :root {
-  --color-background: var(--vt-c-white);
-  --color-background-soft: var(--vt-c-white-soft);
-  --color-background-mute: var(--vt-c-white-mute);
-
-  --color-border: var(--vt-c-divider-light-2);
-  --color-border-hover: var(--vt-c-divider-light-1);
-
-  --color-heading: var(--vt-c-text-light-1);
-  --color-text: var(--vt-c-text-light-1);
-
-  --section-gap: 160px;
+  --ink: #191919;
+  --muted: #636461;
+  --paper: #faf9f6;
+  --line: #dcdcd6;
+  --accent: #f15022;
+  --mono: 'SFMono-Regular', Consolas, monospace;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.018em;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: var(--vt-c-black);
-    --color-background-soft: var(--vt-c-black-soft);
-    --color-background-mute: var(--vt-c-black-mute);
-
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
-
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd,
+pre {
+  margin: 0;
+}
+button,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+select {
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: #c9370e;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection {
+  color: #26160e;
+  background: #ffd6bf;
+}
+svg {
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h2 {
+  font-size: clamp(32px, 3.3vw, 50px);
+  font-weight: 610;
+  letter-spacing: -0.06em;
+  line-height: 1.14;
+}
+h3 {
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 590;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.wrap {
+  width: min(88%, 1300px);
+  margin-inline: auto;
+}
+.block {
+  padding-block: clamp(46px, 5vw, 76px);
+  border-bottom: 1px solid var(--line);
+}
+.spread,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.btn,
+.icon,
+.github,
+.mobile-nav,
+.byline button,
+footer a,
+.viewer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 540;
+  font-size: 14px;
+}
+.btn,
+.icon,
+.github {
+  border: 1px solid #cecec7;
+  border-radius: 10px;
+  height: 44px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+.btn svg,
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+.btn .arrow {
+  width: 15px;
+  margin-left: 2px;
+}
+.icon {
+  width: 44px;
+  padding: 0;
+  flex: none;
+}
+.btn:hover,
+.icon:hover,
+.github:hover {
+  background: #efece6;
+  color: var(--ink);
+  border-color: #b5b3ac;
+}
+.primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.primary:hover {
+  color: white;
+  background: #363634;
+  border-color: #363634;
+}
+dialog {
+  color: inherit;
+  border: 0;
+  padding: 0;
+  width: min(92vw, 730px);
+  border-radius: 20px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #111a;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 720px) {
+  .wrap {
+    width: 90%;
+  }
+  .btn {
+    padding: 0 13px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .btn .arrow {
+    display: none;
+  }
+  .icon {
+    width: 40px;
+    height: 40px;
   }
 }
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  font-weight: normal;
-}
-
-strong,
-b {
-  font-weight: 700;
-}
-
-body {
-  min-height: 100vh;
-  color: var(--color-text);
-  background: var(--color-background);
-  transition:
-    color 0.5s,
-    background-color 0.5s;
-  line-height: 1.6;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Fira Sans',
-    'Droid Sans',
-    'Helvetica Neue',
-    sans-serif;
-  font-size: 15px;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

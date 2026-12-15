@@ -1,44 +1,82 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import { ArrowUp, ArrowUpRight, Github, Menu, X } from 'lucide-vue-next'
 import ProjectHeader from './components/ProjectHeader.vue'
-import AudioPhysicsSensitivityTest from './components/AudioPhysicsSensitivityTest.vue'
-import ComparisonWithExistingBenchmarks from './components/ComparisonWithExistingBenchmarks.vue'
-import DataCurationPipeline from './components/DataCurationPipeline.vue'
-import SampleVideoPairsInPhyAVBench from './components/SampleVideoPairsInPhyAVBench.vue'
-import Performance from './components/Performance.vue'
+import SampleExplorer from './components/SampleExplorer.vue'
+import Research from './components/Research.vue'
+
+const sections = ['Overview', 'Samples', 'Method', 'Results', 'Citation']
+const active = ref('Overview')
+const menuOpen = ref(false)
+const menuButton = ref<HTMLButtonElement>()
+let targets: HTMLElement[] = []
+
+function updateSection() {
+  const last = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+  active.value = last
+    ? 'Citation'
+    : (sections[targets.filter((el) => el.getBoundingClientRect().top <= 130).length - 1] ?? 'Overview')
+}
+
+function closeMenu() {
+  menuOpen.value = false
+  menuButton.value?.focus()
+}
+
+onMounted(() => {
+  targets = sections.map((name) => document.getElementById(name.toLowerCase())!)
+  updateSection()
+  window.addEventListener('scroll', updateSection, { passive: true })
+})
+onUnmounted(() => window.removeEventListener('scroll', updateSection))
 </script>
 
 <template>
-  <main class="project-page">
+  <header class="site-header" @keydown.esc="closeMenu">
+    <div class="wrap header-row">
+      <a class="brand" href="#overview" @click="menuOpen = false">
+        <svg viewBox="0 0 38 34" width="38" height="34" aria-hidden="true">
+          <path
+            d="M2 15v4 M7.5 10v14 M13 5v24 M18.5 12v10 M24 2v30 M29.5 8v18 M35 14v6"
+            stroke="var(--accent)"
+            stroke-width="3.6"
+            stroke-linecap="round"
+          />
+        </svg>
+        PhyAVBench
+      </a>
+      <nav id="navigation" aria-label="Page sections" :class="{ open: menuOpen }">
+        <a
+          v-for="item in sections"
+          :key="item"
+          :href="'#' + item.toLowerCase()"
+          :aria-current="item === active ? 'location' : undefined"
+          @click="menuOpen = false"
+          >{{ item }}</a
+        >
+      </nav>
+      <a class="github" href="https://github.com/imxtx/PhyAVBench" target="_blank" rel="noopener">
+        <Github :size="18" /> GitHub <ArrowUpRight :size="15" />
+      </a>
+      <button
+        class="mobile-nav"
+        ref="menuButton"
+        aria-controls="navigation"
+        aria-label="Toggle menu"
+        :aria-expanded="menuOpen"
+        @click="menuOpen = !menuOpen"
+      >
+        <X v-if="menuOpen" /><Menu v-else />
+      </button>
+    </div>
+  </header>
+  <main @click="menuOpen = false">
     <ProjectHeader />
-    <AudioPhysicsSensitivityTest />
-    <Performance />
-    <ComparisonWithExistingBenchmarks />
-    <DataCurationPipeline />
-    <SampleVideoPairsInPhyAVBench />
+    <SampleExplorer />
+    <Research />
   </main>
+  <footer class="wrap">
+    <strong>PhyAVBench</strong>
+    <a href="#overview">Back to top <ArrowUp :size="16" /></a>
+  </footer>
 </template>
-
-<style scoped>
-.project-page {
-  display: grid;
-  gap: 3rem;
-}
-
-.project-page :deep(.section) {
-  min-width: 0;
-  padding: 1.4rem 1.2rem;
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  background: #ffffff;
-}
-
-@media (min-width: 960px) {
-  .project-page {
-    gap: 3.5rem;
-  }
-
-  .project-page :deep(.section) {
-    padding: 2rem;
-  }
-}
-</style>

@@ -1,28 +1,340 @@
 @import './base.css';
 
-#app {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 2.25rem 1.2rem 4rem;
-  font-weight: normal;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.header-row {
+  height: 78px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  font-size: 22px;
+  font-weight: 710;
+  letter-spacing: -0.055em;
+}
+.brand:hover {
+  color: inherit;
+}
+.header-row nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.7vw, 44px);
+  font-size: 14px;
+  font-weight: 510;
+  color: #61615d;
+}
+.header-row nav a {
+  position: relative;
+  padding-block: 11px;
+}
+.header-row nav [aria-current] {
+  color: var(--ink);
+}
+.header-row nav [aria-current]::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  bottom: 3px;
+  inset-inline: 0;
+  background: var(--accent);
+}
+.github {
+  justify-self: end;
+  height: 39px;
+  padding: 0 14px;
+  border-radius: 30px;
+}
+.mobile-nav {
+  display: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 5.5%;
+  padding: clamp(56px, 5.7vw, 88px) 0;
+}
+.hero-info {
+  min-width: 0;
+}
+.award {
+  color: #af3815;
+  font-size: clamp(12px, 1vw, 14px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 560;
+}
+.award span {
+  color: #d7977b;
+  margin-inline: 2px;
+}
+.award svg {
+  color: var(--accent);
+}
+h1 {
+  margin: 20px 0 17px;
+  font-size: clamp(54px, 6.38vw, 94px);
+  font-weight: 660;
+  line-height: 1.04;
+  letter-spacing: -0.069em;
+}
+h1 span {
+  color: var(--accent);
+}
+.subtitle {
+  font-size: clamp(19px, 1.68vw, 25px);
+  letter-spacing: -0.036em;
+  line-height: 1.39;
+  font-weight: 455;
+  color: #40403d;
+  text-wrap: pretty;
+}
+.byline {
+  display: flex;
+  gap: 5px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 24px 0 4px;
+  font-size: 15px;
+  font-weight: 520;
+}
+.byline button {
+  gap: 4px;
+  color: #bc3a0f;
+  font-size: 13px;
+}
+.byline button:hover {
+  text-decoration: underline;
+}
+.institutes {
+  font-size: 14px;
+  color: var(--muted);
+}
+.institutes span {
+  margin-inline: 5px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 31px;
+}
+.author-panel {
+  padding: clamp(24px, 4vw, 48px);
+}
+.author-list {
+  font-size: 17px;
+  line-height: 2;
+  margin: 22px auto;
+}
+.author-block sup {
+  color: #bb380e;
+  font-size: 0.7em;
+}
+.author-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 34px 0;
+  border-block: 1px solid var(--line);
+}
+.stats div {
+  position: relative;
+  padding-left: clamp(20px, 3.2vw, 54px);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+}
+.stats div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.stats dt {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 450;
+}
+.stats dd {
+  font-size: clamp(28px, 2.6vw, 39px);
+  font-weight: 590;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin-left: 33px;
+}
+.stats svg {
+  position: absolute;
+  top: calc((100% - 26px) / 2 - 10px);
+  color: var(--accent);
+}
+footer {
+  padding: 32px 0 48px;
+}
+footer strong {
+  font-size: 19px;
+  letter-spacing: -0.05em;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+@media (max-width: 1020px) {
+  .hero {
+    gap: 4%;
+    grid-template-columns: 1fr 1fr;
+  }
+  h1 {
+    font-size: 6.5vw;
+  }
+  .actions .btn {
+    padding-inline: 13px;
+  }
+  .stats div {
+    padding-left: 18px;
+  }
+  .stats dt {
+    font-size: 12px;
+  }
+  .header-row nav {
+    gap: 18px;
   }
 }
-
-@media (min-width: 1024px) {
-  #app {
-    padding: 3rem 2rem 5rem;
+@media (max-width: 860px) {
+  .header-row {
+    height: 66px;
+    display: flex;
+    gap: 20px;
+  }
+  .github {
+    margin-left: auto;
+  }
+  .mobile-nav {
+    display: flex;
+    height: 42px;
+    width: 32px;
+  }
+  .header-row nav {
+    display: none;
+  }
+  .header-row nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 10px 5% 20px;
+    background: var(--paper);
+    gap: 0;
+    box-shadow: 0 18px 20px #0001;
+  }
+  .header-row nav [aria-current]::after {
+    display: none;
+  }
+  .header-row nav [aria-current] {
+    color: #b43510;
+  }
+  .hero {
+    grid-template-columns: 100%;
+    gap: 34px;
+    padding-block: 44px;
+  }
+  h1 {
+    font-size: clamp(44px, 13vw, 82px);
+  }
+  .subtitle {
+    max-width: 620px;
+    font-size: clamp(18px, 3.4vw, 24px);
+  }
+  .stats {
+    padding: 24px 0;
+  }
+  .stats dd {
+    font-size: 26px;
+    margin: 0;
+  }
+  .stats svg {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  .header-row {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  .github {
+    height: 34px;
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .github svg:last-child {
+    display: none;
+  }
+  .award {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .hero {
+    padding-block: 36px;
+    gap: 26px;
+  }
+  .byline {
+    font-size: 13px;
+    gap: 4px 10px;
+    margin-top: 18px;
+  }
+  .institutes {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .actions .btn {
+    flex: auto;
+    padding: 0 8px;
+  }
+  .stats {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px 0;
+  }
+  .stats div {
+    grid-column: span 2;
+    padding: 0;
+    align-items: center;
+    text-align: center;
+  }
+  .stats div:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .stats div:nth-child(4) {
+    border: none;
+  }
+  .stats dt {
+    font-size: 11px;
+    text-wrap: balance;
+  }
+  .stats dd {
+    font-size: 24px;
   }
 }

@@ -1,9 +1,6 @@
 <template>
-  <section class="section">
-    <h2>Comparison with Existing Benchmarks</h2>
-    <p>
-      This section is ready for comparison tables and commentary against prior benchmarks.
-    </p>
+  <h3>Benchmark comparison</h3>
+  <div class="table-wrap" role="region" aria-label="Benchmark comparison" tabindex="0">
     <table class="comparison-table">
       <thead>
         <tr>
@@ -26,173 +23,143 @@
       <tbody>
         <tr>
           <td>TAVGBench</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr>
           <td>SAVGBench</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="yes">✓</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>-</td>
           <td>AV&amp;Spatial-Align</td>
         </tr>
         <tr>
           <td>Verse-Bench</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell check-yes">✓</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="yes">✓</td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr>
           <td>JavisBench</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-yes">✓ (partial)</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="yes">✓ (partial)</td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr>
           <td>VABench</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="yes">✓</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>0</td>
           <td>AV&amp;Stereo Align</td>
         </tr>
         <tr>
           <td>T2AV-Compass</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
-          <td class="check-cell">✗</td>
+          <td class="yes">✓</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="yes">✓</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>1</td>
           <td>AV-Align</td>
         </tr>
         <tr class="phyavbench-row">
           <td><strong>PhyAVBench (Ours)</strong></td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td class="check-cell check-yes">✓</td>
-          <td>2~40</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+          <td>2–40</td>
           <td>AV-Align &amp; Physics Sensitivity</td>
         </tr>
       </tbody>
     </table>
-  </section>
+  </div>
 </template>
 
 <style scoped>
-h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.5rem;
+.table-wrap {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: auto;
 }
-
-p {
-  margin: 0;
-  line-height: 1.7;
-}
-
-.comparison-table {
+table {
   width: 100%;
-  margin-top: 1rem;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  border-radius: 10px;
-  font-size: 0.92rem;
-}
-
-.comparison-table th,
-.comparison-table td {
-  border-top: 0;
-  border-bottom: 1px solid #d9d9d9;
-  border-left: 0;
-  border-right: 0;
-  padding: 0.55rem 0.45rem;
+  font-size: 13px;
   text-align: center;
-  vertical-align: middle;
+  border-spacing: 0;
+  line-height: 1.4;
 }
-
-.comparison-table thead th {
-  background-color: #3498db;
-  color: white;
-  font-weight: 700;
+th,
+td {
+  padding: 15px 11px;
+  background: #fff;
 }
-
-.comparison-table thead tr:first-child th:first-child {
-  border-top-left-radius: 10px;
+th {
+  background: #edece7;
+  font-weight: 550;
 }
-
-.comparison-table thead tr:first-child th:last-child {
-  border-top-right-radius: 10px;
-}
-
-.comparison-table tbody td {
-  background: #ffffff;
-}
-
-.comparison-table tbody td:first-child {
+thead tr:first-child th:first-child,
+td:first-child {
   text-align: left;
+  position: sticky;
+  left: 0;
+  font-weight: 560;
+  white-space: nowrap;
 }
-
-.check-cell {
-  color: #d93025;
-  font-weight: 700;
+td,
+thead tr + tr th {
+  border-top: 1px solid var(--line);
 }
-
-.check-yes {
-  color: #1a7f37;
-  font-weight: 700;
+td:not(:first-child):nth-child(-n + 9) {
+  color: #a09e98;
 }
-
-.comparison-table .phyavbench-row td {
-  background: #fff5cc;
+td.yes {
+  color: #146644 !important;
+  font-weight: 650;
 }
-
-.comparison-table tbody tr:hover td {
-  background: #eef6ff;
-}
-
-.comparison-table tbody tr.phyavbench-row:hover td {
-  background: #fff5cc;
+.phyavbench-row td {
+  background: #ffede3;
 }
 </style>
