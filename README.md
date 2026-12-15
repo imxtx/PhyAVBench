@@ -13,6 +13,12 @@
 
 PhyAVBench is the first benchmark for audio-physics grounding in T2AV/I2AV/V2A models, built on <strong>PhyAV-Sound-11K</strong> (11,605 videos, 25.5 hours, 184 participants). It includes 337 paired-prompt groups (avg. 17 videos/group), covering 6 dimensions and 41 test points, and evaluates 17 state-of-the-art models using the Audio-Physics Sensitivity Test (APST) and Contrastive Physical Response Score (CPRS).
 
+**Video overview** (3:17 · English) · [Watch on the project page](https://imxtx.github.io/PhyAVBench/#video)
+
+Turn on sound for the listening test.
+
+https://github.com/user-attachments/assets/dc0e82ce-07f7-490f-87e6-6fb8f6fb2947
+
 <p align="center">
   <img src="assets/imgs/radar.png" alt="radar"/>
 </p>
