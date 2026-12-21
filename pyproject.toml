@@ -3,6 +3,8 @@ name = "phyavbench"
 version = "0.1.0"
 description = "The evaluation tool for the PhyAVBench benchmark. Paper: https://arxiv.org/abs/2512.23994"
 readme = "README.md"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.8"
 dependencies = ["numpy>=1.21.0", "tqdm>=4.67.3"]
 

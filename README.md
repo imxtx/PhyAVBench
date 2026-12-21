@@ -244,6 +244,10 @@ Matched pairs unexpectedly low:
 * Ensure generated files are named `<prompt>_a.npy` and `<prompt>_b.npy`.
 * Ensure ground-truth files are named `<prompt>.npy` with the same prompt id.
 
+## License
+
+PhyAVBench and the [PhyAV-Sound-11K dataset](https://huggingface.co/datasets/imxtx/PhyAV-Sound-11K) are licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Third-party components retain their own licenses.
+
 ## Citation
 
 If you find this work helpful, please consider citing it:
