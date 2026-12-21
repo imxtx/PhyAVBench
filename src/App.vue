@@ -78,7 +78,10 @@ onUnmounted(() => window.removeEventListener('scroll', updateSection))
     <Research />
   </main>
   <footer class="wrap">
-    <strong>PhyAVBench</strong>
+    <div>
+      <strong>PhyAVBench</strong>
+      <a href="https://github.com/imxtx/PhyAVBench/blob/gh-pages/LICENSE">MITNC-1.0</a>
+    </div>
     <a href="#overview">Back to top <ArrowUp :size="16" /></a>
   </footer>
 </template>

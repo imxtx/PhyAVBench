@@ -186,6 +186,7 @@ footer {
   padding: 32px 0 48px;
 }
 footer strong {
+  display: block;
   font-size: 19px;
   letter-spacing: -0.05em;
 }

@@ -1,5 +1,7 @@
 # phyavbench-project-page
 
+The PhyAVBench project website is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+
 This template should help get you started developing with Vue 3 in Vite.
 
 ## Recommended IDE Setup
